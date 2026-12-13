@@ -1,0 +1,158 @@
+{
+  "weights": "weights/yolov8n.pt",
+  "split": "test",
+  "imgsz": 640,
+  "device": "cpu",
+  "eval_class": 0,
+  "model_class0_name": "person",
+  "conf_ap": 0.001,
+  "conf_op": 0.25,
+  "nms_iou": 0.6,
+  "images": 50,
+  "gt_total": 1019,
+  "metrics": {
+    "ap50": 0.6992,
+    "ap75": 0.4279,
+    "ap50_95": 0.4027,
+    "precision": 0.765,
+    "recall": 0.6742,
+    "f1": 0.7167,
+    "best_f1": {
+      "f1": 0.7651,
+      "conf": 0.1295,
+      "precision": 0.726,
+      "recall": 0.8086
+    }
+  },
+  "errors": {
+    "tp": 687,
+    "fp": 211,
+    "fn": 332,
+    "fp_background": 168,
+    "fp_localization": 36,
+    "fp_duplicate": 7,
+    "images_with_errors": 50,
+    "by_gt_size": {
+      "small": {
+        "gt": 185,
+        "tp": 46,
+        "fn": 139,
+        "recall": 0.2486
+      },
+      "medium": {
+        "gt": 833,
+        "tp": 640,
+        "fn": 193,
+        "recall": 0.7683
+      },
+      "large": {
+        "gt": 1,
+        "tp": 1,
+        "fn": 0,
+        "recall": 1.0
+      }
+    },
+    "worst_images": [
+      {
+        "image": "08fd33_0_1_png.rf.89c7db7b4d6d933bd66592a0b3dcf9b4.jpg",
+        "gt": 22,
+        "tp": 1,
+        "fp": 0,
+        "fn": 21,
+        "fp_bg": 0,
+        "fp_loc": 0,
+        "fp_dup": 0
+      },
+      {
+        "image": "40cd38_7_6_png.rf.81d37056bceae603a917ca7775c114a8.jpg",
+        "gt": 21,
+        "tp": 6,
+        "fp": 4,
+        "fn": 15,
+        "fp_bg": 3,
+        "fp_loc": 1,
+        "fp_dup": 0
+      },
+      {
+        "image": "08fd33_3_8_png.rf.6bada13646794bf0db1dff84ee6bb4ba.jpg",
+        "gt": 21,
+        "tp": 6,
+        "fp": 2,
+        "fn": 15,
+        "fp_bg": 1,
+        "fp_loc": 1,
+        "fp_dup": 0
+      },
+      {
+        "image": "40cd38_7_4_png.rf.fcc20568859314ddb8736031cd4e9ae5.jpg",
+        "gt": 21,
+        "tp": 10,
+        "fp": 5,
+        "fn": 11,
+        "fp_bg": 3,
+        "fp_loc": 1,
+        "fp_dup": 1
+      },
+      {
+        "image": "40cd38_7_3_png.rf.ce40ffaa1ad1a6b0a904415b2e7ae519.jpg",
+        "gt": 21,
+        "tp": 12,
+        "fp": 7,
+        "fn": 9,
+        "fp_bg": 5,
+        "fp_loc": 2,
+        "fp_dup": 0
+      },
+      {
+        "image": "08fd33_3_9_png.rf.b7b00117c17f026c254418c48ab1f1ba.jpg",
+        "gt": 21,
+        "tp": 11,
+        "fp": 5,
+        "fn": 10,
+        "fp_bg": 4,
+        "fp_loc": 1,
+        "fp_dup": 0
+      },
+      {
+        "image": "08fd33_3_10_png.rf.66ac7388c023d2f8ec53ffcf01125f08.jpg",
+        "gt": 21,
+        "tp": 12,
+        "fp": 6,
+        "fn": 9,
+        "fp_bg": 5,
+        "fp_loc": 1,
+        "fp_dup": 0
+      },
+      {
+        "image": "40cd38_3_5_png.rf.350c8cdb2c661cf6504c9a426d77bb03.jpg",
+        "gt": 21,
+        "tp": 12,
+        "fp": 6,
+        "fn": 9,
+        "fp_bg": 3,
+        "fp_loc": 3,
+        "fp_dup": 0
+      },
+      {
+        "image": "40cd38_7_2_png.rf.d8160d3d5e5845eef9290d200529b4e5.jpg",
+        "gt": 21,
+        "tp": 15,
+        "fp": 9,
+        "fn": 6,
+        "fp_bg": 3,
+        "fp_loc": 4,
+        "fp_dup": 2
+      },
+      {
+        "image": "40cd38_7_7_png.rf.96d36a76d334a6e54fc738da8930b83c.jpg",
+        "gt": 21,
+        "tp": 10,
+        "fp": 3,
+        "fn": 11,
+        "fp_bg": 2,
+        "fp_loc": 1,
+        "fp_dup": 0
+      }
+    ]
+  }
+}

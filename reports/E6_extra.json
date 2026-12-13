@@ -1,0 +1,475 @@
+{
+  "rows": {
+    "train": [
+      0,
+      3,
+      5,
+      38,
+      63,
+      88,
+      99,
+      103,
+      119,
+      122,
+      147,
+      164,
+      177,
+      179,
+      181,
+      186,
+      199,
+      200,
+      224,
+      226,
+      240,
+      263,
+      306,
+      310,
+      313
+    ],
+    "valid": [
+      65,
+      73,
+      166,
+      209,
+      270,
+      301,
+      304,
+      305
+    ]
+  },
+  "crowd": {
+    "crowd_train_0.jpg": [
+      "121364_7_10_png.rf.d612470c8674d649a7a09ef6ce000e72.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_1.jpg": [
+      "121364_9_3_png.rf.548a964ea2fc377377f64201f3357955.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_3.jpg": [
+      "2e57b9_3_10_png.rf.89b6fe0137f743e2a6e50689f3a30517.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_4.jpg": [
+      "2e57b9_5_10_png.rf.a84b43963767515660fd119e11fd5b49.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_5.jpg": [
+      "2e57b9_5_9_png.rf.e42d6d221865f69d87f3bc6bcc02dc3b.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_6.jpg": [
+      "2e57b9_7_8_png.rf.d6dbf9ddb2412e02f677764c90ec87f2.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_7.jpg": [
+      "2e57b9_9_5_png.rf.a588f4e82211457dd2c689bee4fbe181.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_8.jpg": [
+      "4b770a_1_3_png.rf.34caa803c7f14b507a8d8a7a19832588.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_9.jpg": [
+      "4b770a_3_10_png.rf.14669cfcf561507972817ca80a37f778.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_10.jpg": [
+      "4b770a_3_7_png.rf.d4eb2efd4fa922ff6a5ed4b1e4f29cfa.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_11.jpg": [
+      "4b770a_5_5_png.rf.e4b3b690d97fc0afaec2321a1328f360.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_12.jpg": [
+      "4b770a_7_4_png.rf.b02b6788a12d99d3e7b6f00837c0d8c4.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_13.jpg": [
+      "4b770a_9_4_png.rf.ec27c164d70e3892c8c3c1f00717888a.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_14.jpg": [
+      "538438_1_3_png.rf.60d5e727311868a67df8c5be4102b3a0.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_15.jpg": [
+      "538438_3_10_png.rf.1130754d94a304df8848ec4803bc7f8b.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_16.jpg": [
+      "538438_3_7_png.rf.fa2e12f004d309039360193ca472d5df.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_17.jpg": [
+      "538438_5_4_png.rf.39aef6e51e54c3f2d05ab8b34a3ac0ee.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_18.jpg": [
+      "538438_7_1_png.rf.45f573e52207fb1fd6b763960d8821e1.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_19.jpg": [
+      "538438_9_10_png.rf.380a34560750eb47060976064af6c0f0.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_22.jpg": [
+      "54745b_9_6_png.rf.80abfbdf369890c4a6e0f71a603f2855.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_23.jpg": [
+      "55c9d1_7_8_png.rf.9474d3ec8f3da076667bd81b2e318663.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_24.jpg": [
+      "744b27_1_5_png.rf.74cd0f8c03c5be78cf5ac9c47c73a8f4.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_25.jpg": [
+      "744b27_3_3_png.rf.8efa7995d792fd87a2fdb62815b605ad.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_26.jpg": [
+      "744b27_5_2_png.rf.5c1dc3b23422af1c554d14e9769cad30.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_27.jpg": [
+      "744b27_7_1_png.rf.f6379a0b852d7215b64b3918588e086b.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_28.jpg": [
+      "744b27_7_7_png.rf.b7b6d9c50f87248eb0fc7f8f003602b9.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_29.jpg": [
+      "798b45_1_2_png.rf.8760793b1bb3959c3e91da3dc7454617.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_30.jpg": [
+      "798b45_3_1_png.rf.c1a7f09bda562310cb5ca59f6e10bdd7.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_32.jpg": [
+      "798b45_7_1_png.rf.fe31e7055cf0c158d21f8c7bca667562.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_33.jpg": [
+      "798b45_7_8_png.rf.00f92cb1839fcab25aa7cf0366208375.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_34.jpg": [
+      "a9f16c_2_2_png.rf.a4870307ef4c7f44f99c88ed92fad31f.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_35.jpg": [
+      "a9f16c_5_9_png.rf.f53061988fba3b60b00cc7dc7d2fe57b.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_36.jpg": [
+      "a9f16c_8_6_png.rf.5369c472747a1e3b0207b265154d22de.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_37.jpg": [
+      "c01561_1_3_png.rf.41451ed9cdb38c51095e7b71e45e7537.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_38.jpg": [
+      "cd987c_0_3_png.rf.a7d97c24670733719f041ab01fd896be.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_train_39.jpg": [
+      "cd987c_9_9_png.rf.990253ef1d0638bb95e2c5bc3d5ecdeb.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_valid_0.jpg": [
+      "42ba34_1_1_png.rf.50c941b4184596389e44006b5dead543.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_valid_1.jpg": [
+      "42ba34_1_5_png.rf.091a3bb1daf07a70b2cc0c9f50b1e79e.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_valid_2.jpg": [
+      "42ba34_3_2_png.rf.0124df5a79f8ec21d8d160ae061a8457.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_valid_3.jpg": [
+      "42ba34_3_7_png.rf.4b1f86dce909826b0e57d75b4a6fcf09.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_valid_4.jpg": [
+      "42ba34_5_5_png.rf.5d024ff6a6bf8711d4bedc5294e3f2ae.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_valid_5.jpg": [
+      "42ba34_7_2_png.rf.cef5237f4898ae02528cc821f1156b6a.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_valid_6.jpg": [
+      "42ba34_7_7_png.rf.4cb3716ea3c8dd079fd87909c2d96094.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_valid_7.jpg": [
+      "573e61_1_9_png.rf.295dfa87016366f8d7b83f4cf93905bb.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_valid_8.jpg": [
+      "573e61_5_10_png.rf.cf3e80377708907ab6a3f56db145f9b1.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_valid_9.jpg": [
+      "573e61_7_3_png.rf.f3622e48e38ec911d6481bf2003cdfd5.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_valid_10.jpg": [
+      "573e61_9_2_png.rf.2e27d7ba99bb564fe2b08524758c45c1.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ],
+    "crowd_valid_11.jpg": [
+      "573e61_9_7_png.rf.87bd803b252bf33ee15c93ead4cee51f.jpg",
+      [
+        460,
+        48,
+        979,
+        183
+      ]
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "weights": "weights/player.pt",
+  "split": "test",
+  "imgsz": 640,
+  "device": "cpu",
+  "eval_class": 0,
+  "model_class0_name": "player",
+  "conf_ap": 0.001,
+  "conf_op": 0.25,
+  "nms_iou": 0.6,
+  "images": 50,
+  "gt_total": 1019,
+  "metrics": {
+    "ap50": 0.9516,
+    "ap75": 0.73,
+    "ap50_95": 0.6198,
+    "precision": 0.8531,
+    "recall": 0.9686,
+    "f1": 0.9072,
+    "best_f1": {
+      "f1": 0.9167,
+      "conf": 0.3336,
+      "precision": 0.8849,
+      "recall": 0.9509
+    }
+  },
+  "errors": {
+    "tp": 987,
+    "fp": 170,
+    "fn": 32,
+    "fp_background": 99,
+    "fp_localization": 41,
+    "fp_duplicate": 30,
+    "images_with_errors": 50,
+    "by_gt_size": {
+      "small": {
+        "gt": 185,
+        "tp": 175,
+        "fn": 10,
+        "recall": 0.9459
+      },
+      "medium": {
+        "gt": 833,
+        "tp": 811,
+        "fn": 22,
+        "recall": 0.9736
+      },
+      "large": {
+        "gt": 1,
+        "tp": 1,
+        "fn": 0,
+        "recall": 1.0
+      }
+    },
+    "worst_images": [
+      {
+        "image": "40cd38_7_9_png.rf.59a95874949babee88663d38e72635d7.jpg",
+        "gt": 20,
+        "tp": 17,
+        "fp": 7,
+        "fn": 3,
+        "fp_bg": 1,
+        "fp_loc": 4,
+        "fp_dup": 2
+      },
+      {
+        "image": "40cd38_3_7_png.rf.42e8542381065e79fbccd6e4e8e5deb2.jpg",
+        "gt": 20,
+        "tp": 20,
+        "fp": 8,
+        "fn": 0,
+        "fp_bg": 1,
+        "fp_loc": 6,
+        "fp_dup": 1
+      },
+      {
+        "image": "08fd33_3_10_png.rf.66ac7388c023d2f8ec53ffcf01125f08.jpg",
+        "gt": 21,
+        "tp": 20,
+        "fp": 6,
+        "fn": 1,
+        "fp_bg": 5,
+        "fp_loc": 1,
+        "fp_dup": 0
+      },
+      {
+        "image": "08fd33_6_7_png.rf.16d9b93191823e90e1a403c888cb3cbd.jpg",
+        "gt": 20,
+        "tp": 19,
+        "fp": 6,
+        "fn": 1,
+        "fp_bg": 3,
+        "fp_loc": 2,
+        "fp_dup": 1
+      },
+      {
+        "image": "08fd33_3_8_png.rf.6bada13646794bf0db1dff84ee6bb4ba.jpg",
+        "gt": 21,
+        "tp": 21,
+        "fp": 7,
+        "fn": 0,
+        "fp_bg": 4,
+        "fp_loc": 2,
+        "fp_dup": 1
+      },
+      {
+        "image": "08fd33_9_3_png.rf.6d00f85e158693fed6bd107c22f3af1c.jpg",
+        "gt": 20,
+        "tp": 20,
+        "fp": 7,
+        "fn": 0,
+        "fp_bg": 3,
+        "fp_loc": 2,
+        "fp_dup": 2
+      },
+      {
+        "image": "08fd33_3_3_png.rf.b2003f2375490b40e8345ca62bfa7ae4.jpg",
+        "gt": 20,
+        "tp": 19,
+        "fp": 5,
+        "fn": 1,
+        "fp_bg": 4,
+        "fp_loc": 1,
+        "fp_dup": 0
+      },
+      {
+        "image": "08fd33_3_4_png.rf.155e7df0c5740712d8ada97781f3c899.jpg",
+        "gt": 20,
+        "tp": 19,
+        "fp": 5,
+        "fn": 1,
+        "fp_bg": 2,
+        "fp_loc": 1,
+        "fp_dup": 2
+      },
+      {
+        "image": "08fd33_6_3_png.rf.cb37fd861504e323e77875ccc546f20a.jpg",
+        "gt": 20,
+        "tp": 19,
+        "fp": 5,
+        "fn": 1,
+        "fp_bg": 3,
+        "fp_loc": 1,
+        "fp_dup": 1
+      },
+      {
+        "image": "40cd38_7_3_png.rf.ce40ffaa1ad1a6b0a904415b2e7ae519.jpg",
+        "gt": 21,
+        "tp": 20,
+        "fp": 5,
+        "fn": 1,
+        "fp_bg": 1,
+        "fp_loc": 1,
+        "fp_dup": 3
+      }
+    ]
+  }
+}

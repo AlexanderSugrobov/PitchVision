@@ -1,0 +1,48 @@
+# Version control & CI
+.git/
+.github/
+
+# Environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Local secrets, logs & OS metadata
+.env
+.env.*
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# Datasets, tests, artifacts, training runs & archives
+data/
+tests/
+artifacts/
+runs/
+*.zip
+*.tar.gz
+*.pt
+*.pth
+*.onnx
+
+# Allow only required model weights, demo assets, and baseline reports
+weights/*
+!weights/e6.pt
+!weights/e7b_filter.pt
+!weights/yolov8n.pt
+
+assets/*
+!assets/demo.mp4
+!assets/preview.jpg
+
+reports/*
+!reports/weights.sha256
+!reports/final_test.json

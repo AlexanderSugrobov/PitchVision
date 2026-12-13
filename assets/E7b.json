@@ -1,0 +1,1937 @@
+{
+  "input": "assets\\demo.mp4",
+  "weights": "weights\\e6.pt",
+  "conf": 0.25,
+  "fps": 2.0,
+  "width": 1920,
+  "height": 1080,
+  "frame_count": 8,
+  "total_detections": 167,
+  "processing_fps": 6.57,
+  "referee_filter": {
+    "enabled": true,
+    "weights": "weights\\e7b_filter.pt",
+    "threshold": 0.75,
+    "min_detections": 6,
+    "filtered_detections": 6
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "time_sec": 0.0,
+      "width": 1920,
+      "height": 1080,
+      "count": 22,
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8673,
+          "xyxy": [
+            826.55,
+            661.81,
+            846.53,
+            715.41
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8363,
+          "xyxy": [
+            1306.99,
+            647.09,
+            1331.54,
+            702.76
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8243,
+          "xyxy": [
+            1487.12,
+            616.11,
+            1506.36,
+            661.28
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8027,
+          "xyxy": [
+            944.32,
+            474.22,
+            963.26,
+            516.76
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7696,
+          "xyxy": [
+            1185.34,
+            491.5,
+            1199.31,
+            530.54
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7534,
+          "xyxy": [
+            1269.7,
+            418.15,
+            1284.48,
+            452.75
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7447,
+          "xyxy": [
+            480.39,
+            450.1,
+            498.32,
+            486.76
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.728,
+          "xyxy": [
+            1206.48,
+            544.72,
+            1222.91,
+            583.66
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7187,
+          "xyxy": [
+            842.28,
+            366.71,
+            860.64,
+            397.29
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6869,
+          "xyxy": [
+            783.62,
+            566.58,
+            804.99,
+            605.68
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6866,
+          "xyxy": [
+            1355.93,
+            505.62,
+            1379.55,
+            551.8
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6857,
+          "xyxy": [
+            1739.88,
+            435.7,
+            1762.01,
+            475.91
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6828,
+          "xyxy": [
+            827.86,
+            521.91,
+            850.68,
+            570.38
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6735,
+          "xyxy": [
+            286.71,
+            501.26,
+            304.96,
+            544.07
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.656,
+          "xyxy": [
+            1163.94,
+            429.6,
+            1181.78,
+            468.81
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6363,
+          "xyxy": [
+            976.31,
+            429.16,
+            996.12,
+            465.47
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6333,
+          "xyxy": [
+            1200.1,
+            453.16,
+            1216.14,
+            487.96
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.593,
+          "xyxy": [
+            1241.39,
+            454.08,
+            1260.09,
+            490.41
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.5888,
+          "xyxy": [
+            1019.94,
+            403.63,
+            1042.01,
+            434.87
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.5743,
+          "xyxy": [
+            1604.23,
+            677.45,
+            1634.09,
+            736.0
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.5548,
+          "xyxy": [
+            1204.6,
+            380.62,
+            1223.61,
+            418.03
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.2958,
+          "xyxy": [
+            1594.11,
+            680.85,
+            1631.33,
+            742.3
+          ]
+        }
+      ],
+      "referee_filtered": 1
+    },
+    {
+      "frame": 1,
+      "time_sec": 0.5,
+      "width": 1920,
+      "height": 1080,
+      "count": 20,
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8654,
+          "xyxy": [
+            1123.57,
+            401.6,
+            1145.79,
+            455.49
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8508,
+          "xyxy": [
+            1627.46,
+            653.99,
+            1657.42,
+            721.12
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8375,
+          "xyxy": [
+            830.11,
+            536.01,
+            855.04,
+            603.87
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8323,
+          "xyxy": [
+            1469.92,
+            686.14,
+            1514.24,
+            758.47
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8211,
+          "xyxy": [
+            920.73,
+            619.28,
+            953.29,
+            691.02
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8035,
+          "xyxy": [
+            862.42,
+            430.86,
+            890.06,
+            496.33
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8026,
+          "xyxy": [
+            1450.91,
+            434.77,
+            1471.92,
+            491.71
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8001,
+          "xyxy": [
+            960.39,
+            294.08,
+            979.01,
+            338.94
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7928,
+          "xyxy": [
+            1229.35,
+            433.57,
+            1250.01,
+            492.37
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7777,
+          "xyxy": [
+            764.64,
+            454.31,
+            788.6,
+            513.46
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7639,
+          "xyxy": [
+            1575.29,
+            526.97,
+            1601.56,
+            587.34
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7567,
+          "xyxy": [
+            693.7,
+            709.36,
+            734.05,
+            769.33
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7383,
+          "xyxy": [
+            1188.12,
+            563.4,
+            1221.85,
+            635.52
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7308,
+          "xyxy": [
+            581.0,
+            381.04,
+            601.06,
+            435.89
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.687,
+          "xyxy": [
+            1275.23,
+            336.97,
+            1296.56,
+            379.36
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6778,
+          "xyxy": [
+            1218.52,
+            716.85,
+            1252.31,
+            799.72
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6749,
+          "xyxy": [
+            1310.78,
+            340.89,
+            1332.1,
+            384.26
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6283,
+          "xyxy": [
+            1382.19,
+            388.45,
+            1404.52,
+            441.75
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.5611,
+          "xyxy": [
+            1355.92,
+            390.63,
+            1377.57,
+            444.55
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.4708,
+          "xyxy": [
+            1158.33,
+            405.24,
+            1177.33,
+            460.39
+          ]
+        }
+      ],
+      "referee_filtered": 1
+    },
+    {
+      "frame": 2,
+      "time_sec": 1.0,
+      "width": 1920,
+      "height": 1080,
+      "count": 22,
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8572,
+          "xyxy": [
+            825.5,
+            707.1,
+            852.8,
+            786.78
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8301,
+          "xyxy": [
+            966.91,
+            554.67,
+            991.22,
+            627.6
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8265,
+          "xyxy": [
+            647.52,
+            437.93,
+            673.57,
+            505.55
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8265,
+          "xyxy": [
+            1708.55,
+            639.72,
+            1736.07,
+            714.8
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8182,
+          "xyxy": [
+            1476.58,
+            673.32,
+            1518.07,
+            752.79
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.818,
+          "xyxy": [
+            1096.4,
+            710.16,
+            1141.81,
+            796.16
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8077,
+          "xyxy": [
+            1252.79,
+            526.83,
+            1279.88,
+            595.57
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8062,
+          "xyxy": [
+            813.39,
+            511.39,
+            846.33,
+            584.77
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7737,
+          "xyxy": [
+            1517.59,
+            380.54,
+            1538.75,
+            437.52
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.772,
+          "xyxy": [
+            803.97,
+            316.98,
+            825.74,
+            366.58
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7656,
+          "xyxy": [
+            1173.14,
+            376.37,
+            1197.33,
+            432.59
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7607,
+          "xyxy": [
+            1110.79,
+            401.58,
+            1133.7,
+            467.02
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7489,
+          "xyxy": [
+            1463.36,
+            376.59,
+            1483.37,
+            436.87
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7225,
+          "xyxy": [
+            1575.55,
+            418.55,
+            1596.25,
+            483.88
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7152,
+          "xyxy": [
+            931.79,
+            444.42,
+            957.24,
+            506.81
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6955,
+          "xyxy": [
+            118.42,
+            452.17,
+            140.0,
+            516.58
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6856,
+          "xyxy": [
+            1687.88,
+            530.14,
+            1716.04,
+            601.1
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6741,
+          "xyxy": [
+            1113.28,
+            252.56,
+            1136.88,
+            298.9
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6379,
+          "xyxy": [
+            1255.72,
+            440.8,
+            1277.75,
+            500.4
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.5726,
+          "xyxy": [
+            1423.64,
+            332.55,
+            1445.48,
+            383.76
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.5381,
+          "xyxy": [
+            1447.14,
+            308.35,
+            1463.38,
+            352.11
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.2974,
+          "xyxy": [
+            1061.56,
+            209.22,
+            1081.37,
+            252.54
+          ]
+        }
+      ],
+      "referee_filtered": 1
+    },
+    {
+      "frame": 3,
+      "time_sec": 1.5,
+      "width": 1920,
+      "height": 1080,
+      "count": 22,
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.9023,
+          "xyxy": [
+            879.12,
+            642.27,
+            913.83,
+            734.68
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8502,
+          "xyxy": [
+            1494.27,
+            361.08,
+            1517.92,
+            428.54
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8425,
+          "xyxy": [
+            1609.41,
+            458.96,
+            1639.36,
+            533.47
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8203,
+          "xyxy": [
+            822.12,
+            385.28,
+            848.73,
+            454.12
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8096,
+          "xyxy": [
+            930.01,
+            672.29,
+            971.95,
+            762.31
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.807,
+          "xyxy": [
+            915.2,
+            352.06,
+            939.94,
+            413.26
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8031,
+          "xyxy": [
+            1228.09,
+            462.48,
+            1256.69,
+            530.84
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7992,
+          "xyxy": [
+            542.96,
+            398.53,
+            569.53,
+            464.36
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7742,
+          "xyxy": [
+            1000.4,
+            304.32,
+            1022.41,
+            352.74
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7742,
+          "xyxy": [
+            1613.39,
+            645.69,
+            1645.67,
+            727.04
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7637,
+          "xyxy": [
+            742.8,
+            289.42,
+            770.77,
+            345.03
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7439,
+          "xyxy": [
+            856.42,
+            499.57,
+            879.24,
+            576.3
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.743,
+          "xyxy": [
+            1384.2,
+            313.64,
+            1407.09,
+            368.04
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.742,
+          "xyxy": [
+            1583.52,
+            614.73,
+            1615.63,
+            686.01
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7216,
+          "xyxy": [
+            1318.1,
+            267.72,
+            1337.65,
+            313.52
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.696,
+          "xyxy": [
+            1282.52,
+            286.88,
+            1302.61,
+            340.29
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6865,
+          "xyxy": [
+            869.28,
+            432.98,
+            909.13,
+            506.33
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6645,
+          "xyxy": [
+            1444.56,
+            347.55,
+            1473.32,
+            410.28
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.646,
+          "xyxy": [
+            1119.68,
+            364.7,
+            1141.03,
+            424.34
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.583,
+          "xyxy": [
+            1068.1,
+            199.55,
+            1092.53,
+            258.38
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.3734,
+          "xyxy": [
+            754.2,
+            293.41,
+            791.34,
+            347.45
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.2846,
+          "xyxy": [
+            857.12,
+            490.28,
+            888.86,
+            572.64
+          ]
+        }
+      ],
+      "referee_filtered": 0
+    },
+    {
+      "frame": 4,
+      "time_sec": 2.0,
+      "width": 1920,
+      "height": 1080,
+      "count": 21,
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8871,
+          "xyxy": [
+            1044.63,
+            656.8,
+            1088.61,
+            743.41
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8758,
+          "xyxy": [
+            1655.78,
+            691.45,
+            1694.9,
+            784.09
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8753,
+          "xyxy": [
+            713.81,
+            293.64,
+            739.6,
+            359.65
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8728,
+          "xyxy": [
+            359.01,
+            376.46,
+            390.68,
+            448.94
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8685,
+          "xyxy": [
+            831.37,
+            382.95,
+            865.34,
+            457.48
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8678,
+          "xyxy": [
+            1558.44,
+            421.86,
+            1592.86,
+            498.27
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8587,
+          "xyxy": [
+            1169.25,
+            400.05,
+            1207.83,
+            473.57
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8514,
+          "xyxy": [
+            1691.6,
+            588.04,
+            1726.09,
+            672.28
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8271,
+          "xyxy": [
+            668.19,
+            618.96,
+            702.5,
+            722.62
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8185,
+          "xyxy": [
+            1473.19,
+            354.87,
+            1507.83,
+            426.78
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8031,
+          "xyxy": [
+            452.85,
+            258.31,
+            478.53,
+            322.44
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7816,
+          "xyxy": [
+            701.9,
+            484.19,
+            726.72,
+            565.1
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7768,
+          "xyxy": [
+            918.14,
+            260.35,
+            940.3,
+            319.86
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.762,
+          "xyxy": [
+            650.04,
+            359.6,
+            676.31,
+            430.74
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7475,
+          "xyxy": [
+            1086.05,
+            300.58,
+            1116.85,
+            362.33
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6953,
+          "xyxy": [
+            1507.58,
+            318.25,
+            1533.75,
+            388.01
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6217,
+          "xyxy": [
+            1254.89,
+            228.28,
+            1278.91,
+            276.64
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6024,
+          "xyxy": [
+            1008.63,
+            214.47,
+            1034.68,
+            256.71
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.4806,
+          "xyxy": [
+            1283.58,
+            230.21,
+            1308.68,
+            280.91
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.4367,
+          "xyxy": [
+            917.9,
+            204.5,
+            943.02,
+            258.33
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.2787,
+          "xyxy": [
+            257.75,
+            998.52,
+            306.97,
+            1080.0
+          ]
+        }
+      ],
+      "referee_filtered": 1
+    },
+    {
+      "frame": 5,
+      "time_sec": 2.5,
+      "width": 1920,
+      "height": 1080,
+      "count": 20,
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8931,
+          "xyxy": [
+            1750.97,
+            638.84,
+            1792.8,
+            725.9
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8821,
+          "xyxy": [
+            705.49,
+            568.7,
+            752.69,
+            658.56
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8697,
+          "xyxy": [
+            1719.44,
+            557.64,
+            1750.14,
+            642.68
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8539,
+          "xyxy": [
+            1144.24,
+            560.48,
+            1174.86,
+            646.1
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8435,
+          "xyxy": [
+            1556.04,
+            394.54,
+            1594.15,
+            471.32
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8371,
+          "xyxy": [
+            1095.35,
+            362.08,
+            1120.61,
+            425.37
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8084,
+          "xyxy": [
+            656.79,
+            435.44,
+            684.53,
+            513.94
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8063,
+          "xyxy": [
+            356.86,
+            350.6,
+            382.56,
+            423.64
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8058,
+          "xyxy": [
+            1130.62,
+            184.72,
+            1155.24,
+            240.5
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8042,
+          "xyxy": [
+            767.33,
+            325.39,
+            807.55,
+            397.19
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8034,
+          "xyxy": [
+            439.36,
+            227.99,
+            471.72,
+            289.57
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8018,
+          "xyxy": [
+            650.13,
+            276.94,
+            676.83,
+            341.98
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7879,
+          "xyxy": [
+            1444.11,
+            318.3,
+            1471.13,
+            389.65
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7769,
+          "xyxy": [
+            805.08,
+            259.41,
+            828.47,
+            315.73
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7739,
+          "xyxy": [
+            868.63,
+            322.77,
+            895.85,
+            387.36
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7705,
+          "xyxy": [
+            1488.37,
+            362.52,
+            1513.73,
+            435.69
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7505,
+          "xyxy": [
+            1187.61,
+            223.45,
+            1213.33,
+            272.15
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7151,
+          "xyxy": [
+            942.93,
+            201.05,
+            963.62,
+            256.61
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6851,
+          "xyxy": [
+            1053.71,
+            286.58,
+            1082.26,
+            351.06
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.597,
+          "xyxy": [
+            856.65,
+            189.05,
+            878.47,
+            248.94
+          ]
+        }
+      ],
+      "referee_filtered": 1
+    },
+    {
+      "frame": 6,
+      "time_sec": 3.0,
+      "width": 1920,
+      "height": 1080,
+      "count": 20,
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8729,
+          "xyxy": [
+            1540.75,
+            608.54,
+            1605.55,
+            683.38
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8619,
+          "xyxy": [
+            1493.36,
+            575.41,
+            1530.4,
+            657.97
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8598,
+          "xyxy": [
+            1143.99,
+            545.25,
+            1182.21,
+            614.7
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8491,
+          "xyxy": [
+            417.57,
+            598.44,
+            451.17,
+            690.92
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8466,
+          "xyxy": [
+            133.21,
+            387.94,
+            159.73,
+            460.47
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.843,
+          "xyxy": [
+            743.82,
+            361.5,
+            773.9,
+            425.49
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8303,
+          "xyxy": [
+            1062.04,
+            426.67,
+            1103.17,
+            499.89
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.829,
+          "xyxy": [
+            606.64,
+            308.97,
+            641.3,
+            376.45
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8231,
+          "xyxy": [
+            969.83,
+            210.74,
+            989.76,
+            259.28
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8175,
+          "xyxy": [
+            520.47,
+            360.98,
+            555.03,
+            434.18
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8107,
+          "xyxy": [
+            378.17,
+            300.04,
+            406.66,
+            364.04
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.806,
+          "xyxy": [
+            1288.79,
+            388.47,
+            1320.6,
+            465.81
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7926,
+          "xyxy": [
+            235.34,
+            250.2,
+            262.23,
+            312.43
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.782,
+          "xyxy": [
+            1401.03,
+            406.76,
+            1438.53,
+            481.76
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.77,
+          "xyxy": [
+            896.11,
+            230.08,
+            914.97,
+            281.09
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7547,
+          "xyxy": [
+            1326.74,
+            354.27,
+            1353.91,
+            427.92
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7426,
+          "xyxy": [
+            1101.6,
+            261.15,
+            1130.14,
+            317.65
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7348,
+          "xyxy": [
+            604.53,
+            219.26,
+            624.26,
+            268.33
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7155,
+          "xyxy": [
+            555.26,
+            467.08,
+            585.63,
+            549.66
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7137,
+          "xyxy": [
+            898.49,
+            335.81,
+            927.98,
+            396.65
+          ]
+        }
+      ],
+      "referee_filtered": 0
+    },
+    {
+      "frame": 7,
+      "time_sec": 3.5,
+      "width": 1920,
+      "height": 1080,
+      "count": 20,
+      "detections": [
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8676,
+          "xyxy": [
+            1660.03,
+            532.33,
+            1707.32,
+            611.62
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8629,
+          "xyxy": [
+            671.19,
+            484.78,
+            699.64,
+            558.92
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8606,
+          "xyxy": [
+            835.18,
+            749.51,
+            870.47,
+            831.75
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8556,
+          "xyxy": [
+            1082.22,
+            525.31,
+            1108.16,
+            593.93
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.823,
+          "xyxy": [
+            577.96,
+            657.7,
+            610.55,
+            733.45
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8213,
+          "xyxy": [
+            475.76,
+            487.2,
+            507.45,
+            559.5
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.8117,
+          "xyxy": [
+            1237.72,
+            627.72,
+            1274.29,
+            712.72
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7986,
+          "xyxy": [
+            412.67,
+            458.17,
+            444.36,
+            523.45
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7968,
+          "xyxy": [
+            199.66,
+            562.18,
+            230.57,
+            634.82
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7801,
+          "xyxy": [
+            711.13,
+            295.0,
+            733.33,
+            346.34
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.758,
+          "xyxy": [
+            1419.43,
+            340.15,
+            1444.25,
+            398.69
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7358,
+          "xyxy": [
+            441.92,
+            401.01,
+            464.26,
+            460.1
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7328,
+          "xyxy": [
+            1475.61,
+            436.63,
+            1500.64,
+            506.78
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7316,
+          "xyxy": [
+            912.01,
+            341.18,
+            934.95,
+            396.55
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7213,
+          "xyxy": [
+            1288.49,
+            329.88,
+            1318.45,
+            377.39
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.705,
+          "xyxy": [
+            1044.84,
+            453.52,
+            1087.3,
+            510.25
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7031,
+          "xyxy": [
+            714.75,
+            395.72,
+            741.98,
+            457.54
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.7011,
+          "xyxy": [
+            1282.17,
+            454.77,
+            1314.43,
+            523.61
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6891,
+          "xyxy": [
+            293.94,
+            569.79,
+            321.59,
+            651.31
+          ]
+        },
+        {
+          "class_id": 0,
+          "class": "player",
+          "confidence": 0.6726,
+          "xyxy": [
+            786.34,
+            246.06,
+            819.52,
+            285.3
+          ]
+        }
+      ],
+      "referee_filtered": 1
+    }
+  ]
+}

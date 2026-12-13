@@ -1,0 +1,49 @@
+# Data & archives
+data/*
+!data/grouped/
+data/grouped/*
+!data/grouped/test/
+data/grouped/test/*
+!data/grouped/test/images/
+data/grouped/test/images/*
+!data/grouped/test/images/*.jpg
+!data/grouped/test/labels/
+data/grouped/test/labels/*
+!data/grouped/test/labels/*.txt
+*.zip
+*.tar.gz
+
+# Weights & training runs
+weights/*
+runs/
+*.pt
+*.pth
+*.onnx
+!weights/e6.pt
+!weights/e7b_filter.pt
+!weights/yolov8n.pt
+
+# Validation & run artifacts
+artifacts/
+
+# Caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Logs & local environment
+logs/
+*.log
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db

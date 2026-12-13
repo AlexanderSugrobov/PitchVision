@@ -1,0 +1,158 @@
+{
+  "weights": "E4",
+  "split": "test",
+  "imgsz": 640,
+  "device": "cpu",
+  "eval_class": 0,
+  "model_class0_name": "player",
+  "conf_ap": 0.001,
+  "conf_op": 0.25,
+  "nms_iou": 0.6,
+  "images": 50,
+  "gt_total": 1019,
+  "metrics": {
+    "ap50": 0.9389,
+    "ap75": 0.733,
+    "ap50_95": 0.6242,
+    "precision": 0.8863,
+    "recall": 0.8793,
+    "f1": 0.8828,
+    "best_f1": {
+      "f1": 0.8853,
+      "conf": 0.2308,
+      "precision": 0.8844,
+      "recall": 0.8862
+    }
+  },
+  "errors": {
+    "tp": 896,
+    "fp": 115,
+    "fn": 123,
+    "fp_background": 67,
+    "fp_localization": 30,
+    "fp_duplicate": 18,
+    "images_with_errors": 49,
+    "by_gt_size": {
+      "small": {
+        "gt": 185,
+        "tp": 148,
+        "fn": 37,
+        "recall": 0.8
+      },
+      "medium": {
+        "gt": 833,
+        "tp": 747,
+        "fn": 86,
+        "recall": 0.8968
+      },
+      "large": {
+        "gt": 1,
+        "tp": 1,
+        "fn": 0,
+        "recall": 1.0
+      }
+    },
+    "worst_images": [
+      {
+        "image": "40cd38_7_2_png.rf.d8160d3d5e5845eef9290d200529b4e5.jpg",
+        "gt": 21,
+        "tp": 10,
+        "fp": 3,
+        "fn": 11,
+        "fp_bg": 1,
+        "fp_loc": 2,
+        "fp_dup": 0
+      },
+      {
+        "image": "40cd38_7_7_png.rf.96d36a76d334a6e54fc738da8930b83c.jpg",
+        "gt": 21,
+        "tp": 11,
+        "fp": 2,
+        "fn": 10,
+        "fp_bg": 2,
+        "fp_loc": 0,
+        "fp_dup": 0
+      },
+      {
+        "image": "40cd38_7_1_png.rf.0923bc8787a2081ee7cbd9615ae361b2.jpg",
+        "gt": 21,
+        "tp": 10,
+        "fp": 0,
+        "fn": 11,
+        "fp_bg": 0,
+        "fp_loc": 0,
+        "fp_dup": 0
+      },
+      {
+        "image": "40cd38_7_5_png.rf.98df9b69747c58df5b08920b2d02ff3b.jpg",
+        "gt": 21,
+        "tp": 13,
+        "fp": 3,
+        "fn": 8,
+        "fp_bg": 1,
+        "fp_loc": 1,
+        "fp_dup": 1
+      },
+      {
+        "image": "40cd38_3_2_png.rf.883216393eae5e95d36b3a71c391c994.jpg",
+        "gt": 21,
+        "tp": 13,
+        "fp": 2,
+        "fn": 8,
+        "fp_bg": 2,
+        "fp_loc": 0,
+        "fp_dup": 0
+      },
+      {
+        "image": "40cd38_3_7_png.rf.42e8542381065e79fbccd6e4e8e5deb2.jpg",
+        "gt": 20,
+        "tp": 14,
+        "fp": 4,
+        "fn": 6,
+        "fp_bg": 1,
+        "fp_loc": 1,
+        "fp_dup": 2
+      },
+      {
+        "image": "40cd38_7_3_png.rf.ce40ffaa1ad1a6b0a904415b2e7ae519.jpg",
+        "gt": 21,
+        "tp": 15,
+        "fp": 4,
+        "fn": 6,
+        "fp_bg": 1,
+        "fp_loc": 2,
+        "fp_dup": 1
+      },
+      {
+        "image": "40cd38_7_8_png.rf.146856148e82367418364b47e5cd39be.jpg",
+        "gt": 21,
+        "tp": 14,
+        "fp": 2,
+        "fn": 7,
+        "fp_bg": 2,
+        "fp_loc": 0,
+        "fp_dup": 0
+      },
+      {
+        "image": "40cd38_3_5_png.rf.350c8cdb2c661cf6504c9a426d77bb03.jpg",
+        "gt": 21,
+        "tp": 15,
+        "fp": 3,
+        "fn": 6,
+        "fp_bg": 2,
+        "fp_loc": 1,
+        "fp_dup": 0
+      },
+      {
+        "image": "40cd38_7_4_png.rf.fcc20568859314ddb8736031cd4e9ae5.jpg",
+        "gt": 21,
+        "tp": 15,
+        "fp": 3,
+        "fn": 6,
+        "fp_bg": 1,
+        "fp_loc": 2,
+        "fp_dup": 0
+      }
+    ]
+  }
+}
