@@ -93,7 +93,7 @@ def prepare_yaml_cfg(close_yaml: Path, dst: Path, root: Path) -> dict:
     elif isinstance(raw_train, list):
         train_entries = list(raw_train)
     else:
-        raise ValueError(f"Invalid 'train' entry in {close_yaml}")
+        raise TypeError(f"Invalid 'train' entry in {close_yaml}")
     train_paths = [
         (Path(p) if Path(p).is_absolute() else root / p).resolve().as_posix()
         for p in train_entries

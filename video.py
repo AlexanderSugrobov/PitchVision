@@ -18,7 +18,8 @@ import imageio_ffmpeg
 import numpy as np
 
 from adaptive import Adaptive
-from e7_filter import DEFAULT_WEIGHTS as E7B_FILTER_WEIGHTS, RefereeFilter
+from e7_filter import DEFAULT_WEIGHTS as E7B_FILTER_WEIGHTS
+from e7_filter import RefereeFilter
 
 try:
     from ultralytics import YOLO

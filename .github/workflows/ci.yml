@@ -49,8 +49,8 @@ jobs:
           pip install -r /tmp/req-app.txt
           rm -f /tmp/req-clean.txt /tmp/req-torch.txt /tmp/req-app.txt
 
-      - name: Lint API and MLOps modules
-        run: ruff check api.py mlops.py tests/test_api.py tests/test_mlops.py
+      - name: Lint all Python files
+        run: ruff check .
 
       - name: Run CPU test suite
         run: python -m pytest -q
