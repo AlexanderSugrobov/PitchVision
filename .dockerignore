@@ -46,3 +46,4 @@ assets/*
 reports/*
 !reports/weights.sha256
 !reports/final_test.json
+dist/

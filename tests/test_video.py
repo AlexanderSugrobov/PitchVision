@@ -1,15 +1,13 @@
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import cv2
 import numpy as np
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import video
+from pitchvision import video
 
 _REAL_VERIFY_VIDEO = video._verify_video
 
@@ -68,7 +66,8 @@ def make_writer(meta: dict, written: list[np.ndarray]):
     return _write
 
 
-def test_normal_video_odd_padding_and_cli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+def test_normal_video_odd_padding_and_cli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog):
+    monkeypatch.setenv("PITCHVISION_LOG_LEVEL", "DEBUG")
     in_mp4, weights, out_mp4 = tmp_path / "in.mp4", tmp_path / "player.pt", tmp_path / "out.mp4"
     in_mp4.write_bytes(b"x")
     weights.write_bytes(b"w")
@@ -91,6 +90,8 @@ def test_normal_video_odd_padding_and_cli(tmp_path: Path, monkeypatch: pytest.Mo
     monkeypatch.setattr(video.imageio_ffmpeg, "write_frames", make_writer(meta, written))
 
     assert video.main(["--input", str(in_mp4), "--weights", str(weights), "--output", str(out_mp4), "--conf", "0.3"]) == 0
+    assert "Video metadata" in caplog.text
+    assert "Finished inference frames=2 detections=1" in caplog.text
     assert out_mp4.is_file() and out_mp4.with_suffix(".json").is_file()
     assert meta["size"] == (64, 48) and meta["codec"] == "libx264" and meta["pix_fmt_out"] == "yuv420p"
     assert len(written) == 2 and all(f.shape == (48, 64, 3) for f in written)
@@ -128,7 +129,7 @@ def test_empty_detections_and_zero_frames(tmp_path: Path, monkeypatch: pytest.Mo
         video.process_video(in_mp4, weights, tmp_path / "zero.mp4")
 
 
-def test_corrupt_video_and_bad_weights_cli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys):
+def test_corrupt_video_and_bad_weights_cli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog):
     in_mp4, weights, out_mp4 = tmp_path / "bad.mp4", tmp_path / "bad.pt", tmp_path / "bad_out.mp4"
     in_mp4.write_bytes(b"corrupt")
     weights.write_bytes(b"w")
@@ -136,17 +137,17 @@ def test_corrupt_video_and_bad_weights_cli(tmp_path: Path, monkeypatch: pytest.M
     monkeypatch.setattr(video, "YOLO", lambda _: object())
     monkeypatch.setattr(video.cv2, "VideoCapture", lambda _: FakeCap([], opened=False))
     assert video.main(["--input", str(in_mp4), "--weights", str(weights), "--output", str(out_mp4)]) != 0
-    assert "Ошибка" in capsys.readouterr().err
+    assert "Ошибка" in caplog.text
 
     assert video.main(["--input", str(in_mp4), "--weights", str(tmp_path / "missing.pt"), "--output", str(out_mp4)]) != 0
-    assert "не найден" in capsys.readouterr().err
+    assert "не найден" in caplog.text
 
     def broken_yolo(_):
         raise RuntimeError("corrupt weights")
 
     monkeypatch.setattr(video, "YOLO", broken_yolo)
     assert video.main(["--input", str(in_mp4), "--weights", str(weights), "--output", str(out_mp4)]) != 0
-    assert "Не удалось загрузить веса" in capsys.readouterr().err
+    assert "Не удалось загрузить веса" in caplog.text
 
 
 def test_output_guards_and_atomic_failure(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):

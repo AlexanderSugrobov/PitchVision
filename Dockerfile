@@ -6,35 +6,32 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
     UV_HTTP_TIMEOUT=300 \
     UV_LINK_MODE=copy \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    PATH="/opt/venv/bin:$PATH" \
     YOLO_OFFLINE=1 \
     YOLO_AUTOINSTALL=false \
     YOLO_CONFIG_DIR=/tmp/ultralytics \
     MPLCONFIGDIR=/tmp/matplotlib
 
-RUN groupadd --gid 10001 appuser \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgl1 libglib2.0-0t64 libgomp1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 appuser \
     && useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin appuser
 
 WORKDIR /app
 
 RUN pip install --no-cache-dir uv==0.13.4
 
-COPY requirements-linux.txt ./
+COPY pyproject.toml uv.lock README.md ./
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv pip install --system --no-deps \
-    --index-strategy unsafe-best-match \
-    --extra-index-url https://download.pytorch.org/whl/cpu \
-    -r requirements-linux.txt
+    uv sync --locked --no-dev --no-install-project
 
-COPY --chown=appuser:appuser \
-    adaptive.py \
-    api.py \
-    app.py \
-    e7_filter.py \
-    evaluate.py \
-    final_eval.py \
-    mlops.py \
-    video.py \
-    ./
+COPY --chown=appuser:appuser pitchvision/ ./pitchvision/
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --locked --no-dev --no-editable
+
+COPY --chown=appuser:appuser app.py ./
 
 COPY --chown=appuser:appuser \
     weights/e6.pt \
@@ -58,4 +55,4 @@ USER appuser
 
 EXPOSE 8000 8501
 
-CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "pitchvision.api:app", "--host", "0.0.0.0", "--port", "8000"]

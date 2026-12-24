@@ -3,10 +3,10 @@ from __future__ import annotations
 import argparse
 import contextlib
 import json
+import logging
 import math
 import os
 import shutil
-import sys
 import tempfile
 import time
 from collections.abc import Callable
@@ -17,9 +17,12 @@ import cv2
 import imageio_ffmpeg
 import numpy as np
 
-from adaptive import Adaptive
-from e7_filter import DEFAULT_WEIGHTS as E7B_FILTER_WEIGHTS
-from e7_filter import RefereeFilter
+from pitchvision.adaptive import Adaptive
+from pitchvision.e7_filter import DEFAULT_WEIGHTS as E7B_FILTER_WEIGHTS
+from pitchvision.e7_filter import RefereeFilter
+from pitchvision.log_config import configure_logging
+
+logger = logging.getLogger("pitchvision.video")
 
 try:
     from ultralytics import YOLO
@@ -161,6 +164,7 @@ def process_video(
         raise ValueError(f"Путь выходного MP4 совпадает с путём JSON: {out_mp4}")
     if not in_path.is_file():
         raise FileNotFoundError(f"Входное видео не найдено: {in_path}")
+    logger.info("Starting inference weights=%s conf=%.2f referee_filter=%s", w_path.name, conf, referee_filter)
     model = Adaptive(load_model) if is_e4 else load_model(w_path)
     ref_filter = RefereeFilter() if referee_filter else None
     cap = cv2.VideoCapture(str(in_path))
@@ -170,6 +174,7 @@ def process_video(
     raw_fps = cap.get(cv2.CAP_PROP_FPS)
     fps = float(raw_fps) if raw_fps and math.isfinite(raw_fps) and raw_fps > 0 else 25.0
     total_est = max(0, int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0))
+    logger.debug("Video metadata fps=%.2f estimated_frames=%d", fps, total_est)
     try:
         out_mp4.parent.mkdir(parents=True, exist_ok=True)
         tmp_dir = Path(tempfile.mkdtemp(prefix=f".{out_mp4.stem}_", dir=out_mp4.parent))
@@ -256,6 +261,7 @@ def process_video(
         os.replace(tmp_json, out_json)
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
+    logger.info("Finished inference frames=%d detections=%d fps=%.2f", idx, total_dets, proc_fps)
     return {
         "output_mp4": str(out_mp4), "output_json": str(out_json), "frame_count": idx,
         "total_detections": total_dets, "avg_detections": round(total_dets / idx, 2),
@@ -270,6 +276,7 @@ def process_video(
 
 
 def main(argv: list[str] | None = None) -> int:
+    configure_logging()
     parser = argparse.ArgumentParser(description="PitchVision — потоковая детекция игроков на видео")
     parser.add_argument("--input", required=True, help="Путь к входному MP4")
     parser.add_argument("--weights", required=True, help="Путь к весам YOLO (.pt)")
@@ -283,7 +290,7 @@ def main(argv: list[str] | None = None) -> int:
             **({"referee_filter": True} if args.referee_filter else {}),
         )
     except Exception as exc:  # noqa: BLE001
-        print(f"Ошибка: {exc}", file=sys.stderr)
+        logger.error("Ошибка: %s", exc)
         return 1
     print(f"Готово: {stats['output_mp4']} | {stats['output_json']} ({stats['frame_count']} кадр., {stats['processing_fps']} FPS)")
     return 0

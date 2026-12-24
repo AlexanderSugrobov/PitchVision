@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import logging
 import os
 from pathlib import Path
 from typing import Any
@@ -13,9 +14,10 @@ os.environ.setdefault("YOLO_AUTOINSTALL", "false")
 import cv2
 import numpy as np
 
-import e7_filter
-import evaluate
-import video
+from pitchvision import e7_filter, evaluate, video
+from pitchvision.log_config import configure_logging
+
+logger = logging.getLogger("pitchvision.final_eval")
 
 DEFAULT_IMAGES_DIR = Path("data/grouped/test/images")
 DEFAULT_E6_WEIGHTS = Path("weights/e6.pt")
@@ -305,6 +307,13 @@ def run_eval(
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    logger.info(
+        "Evaluation finished images=%d e6_f1=%.4f e7b_f1=%.4f output=%s",
+        len(per_image),
+        variants["E6"]["f1"],
+        variants["E7b"]["f1"],
+        output_path,
+    )
     return report
 
 
@@ -327,6 +336,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    configure_logging()
     args = _build_parser().parse_args(argv)
     report = run_eval(
         images_dir=args.images_dir,

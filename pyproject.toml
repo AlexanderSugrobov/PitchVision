@@ -1,0 +1,47 @@
+[build-system]
+requires = ["uv_build>=0.13.4,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[project]
+name = "pitchvision"
+version = "0.1.0"
+description = "Football player detection and referee filtering for match videos"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.168.0",
+    "imageio-ffmpeg==0.8.2",
+    "numpy==2.5.5",
+    "opencv-python==5.1.0.95",
+    "pillow==13.0.0",
+    "pydantic>=2",
+    "python-multipart==0.0.34",
+    "starlette>=1",
+    "streamlit==1.68.0",
+    "torch==2.15.0+cpu",
+    "torchvision==0.29.2+cpu",
+    "ultralytics==8.4.235",
+    "uvicorn==0.56.0",
+]
+
+[project.scripts]
+pitchvision = "pitchvision.video:main"
+pitchvision-mlops = "pitchvision.mlops:main"
+
+[dependency-groups]
+dev = ["httpx==0.29.0", "pytest==9.2.0", "ruff==0.17.7", "huggingface-hub==2.7.0", "pyyaml>=6"]
+
+[tool.uv]
+environments = ["sys_platform == 'win32' or sys_platform == 'linux'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

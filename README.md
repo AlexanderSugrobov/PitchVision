@@ -31,7 +31,7 @@ docker compose up --build -d --wait
 | [Swagger UI](http://127.0.0.1:8000/docs) | Отправить видео в API из браузера |
 | [Состояние сервиса](http://127.0.0.1:8000/health) | Проверить доступность файлов весов |
 
-Сборка рассчитана на Linux x86-64 и Docker Desktop в режиме Linux-контейнеров. Первая сборка скачивает [зафиксированные CPU-зависимости](requirements-linux.txt). Дождись готовности обоих сервисов. Если 8501 уже занят, перед запуском Compose в PowerShell укажи `$env:PV_UI_PORT = "8502"` и замени порт в ссылке на интерфейс. В интерфейсе выбери демо и нажми **«Запустить сравнение E0 vs E7b»**. Для обеих моделей оставь порог 0,25. Демо состоит из восьми кадров при 2 кадрах/с. Оно позволяет быстро проверить обработку и скачивание.
+Сборка рассчитана на Linux x86-64 и Docker Desktop в режиме Linux-контейнеров. Первая сборка скачивает [зафиксированные CPU-зависимости](uv.lock). Дождись готовности обоих сервисов. Если 8501 уже занят, перед запуском Compose в PowerShell укажи `$env:PV_UI_PORT = "8502"` и замени порт в ссылке на интерфейс. В интерфейсе выбери демо и нажми **«Запустить сравнение E0 vs E7b»**. Для обеих моделей оставь порог 0,25. Демо состоит из восьми кадров при 2 кадрах/с. Оно позволяет быстро проверить обработку и скачивание.
 
 ```bash
 docker compose ps
@@ -42,16 +42,25 @@ docker compose down
 <details>
 <summary><b>Запуск без Docker · Python 3.12 и uv</b></summary>
 
-Для Windows из корня проекта в PowerShell установи зависимости в отдельное окружение.
+Из корня репозитория в Windows или Linux установи пакет и запусти API.
 
-```powershell
-uv venv --python 3.12
-uv pip install --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match -r requirements-lock.txt
-uv pip check
-.\.venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
+```bash
+uv sync --locked
+uv run uvicorn pitchvision.api:app --host 127.0.0.1 --port 8000
 ```
 
-Во втором терминале выполни `.\start.cmd`. В Linux после активации виртуального окружения установи `python -m pip install -r requirements.txt`. Для API запусти `python -m uvicorn api:app`, а для интерфейса используй `.venv/bin/python -m streamlit run app.py`. Если устанавливаешь через pip, для CPU-сборок PyTorch нужен индекс из [requirements.txt](requirements.txt).
+Во втором терминале запусти интерфейс командой `uv run streamlit run app.py` (в Windows также работает `.\start.cmd`).
+
+Для обработки видео без сервера и сборки пакета выполни
+
+```bash
+uv run pitchvision --input assets/demo.mp4 --weights weights/e6.pt --referee-filter --output artifacts/demo.mp4
+uv build
+```
+
+В `dist/` появятся wheel и архив исходников. Веса, демо, данные для проверки и скрипт Streamlit остаются в репозитории. Пути к ним отсчитываются от текущего каталога. При установке wheel через pip укажи дополнительный индекс `--extra-index-url https://download.pytorch.org/whl/cpu` для CPU-сборок PyTorch.
+
+Стандартный модуль `logging` выводит в stderr время, уровень, имя модуля, параметры запуска, число кадров и детекций, скорость и ошибки. По умолчанию используется `INFO`. Для подробного вывода перед запуском задай `$env:PITCHVISION_LOG_LEVEL = "DEBUG"` в PowerShell или `export PITCHVISION_LOG_LEVEL=DEBUG` в Bash.
 
 </details>
 
@@ -123,7 +132,7 @@ curl -fS -F "file=@assets/demo.mp4" -F "output=mp4" http://127.0.0.1:8000/predic
 
 ```mermaid
 flowchart LR
-    UI[Streamlit] --> V[video.py]
+    UI[Streamlit] --> V[pitchvision.video]
     API[FastAPI] --> V
     CLI[CLI] --> V
     V --> D[YOLOv8n]
@@ -134,20 +143,20 @@ flowchart LR
     R --> J[JSON]
 ```
 
-Веб-интерфейс и API вызывают одну функцию [process_video](video.py) в своих процессах. [Фильтр](e7_filter.py) сравнивает цвета формы с соседними фигурами. Если на кадре есть хотя бы шесть рамок, он может убрать одну с максимальной оценкой судьи от 0,75. Рамки между кадрами не отслеживаются.
+Веб-интерфейс и API вызывают одну функцию [process_video](pitchvision/video.py) в своих процессах. [Фильтр](pitchvision/e7_filter.py) сравнивает цвета формы с соседними фигурами. Если на кадре есть хотя бы шесть рамок, он может убрать одну с максимальной оценкой судьи от 0,75. Рамки между кадрами не отслеживаются.
 
 <a id="mlops"></a>
 ## MLOps и контроль качества
 
-В активированном окружении из корня репозитория выполни следующие команды.
+Из корня репозитория выполни следующие команды.
 
 ```bash
-python -m pytest -q
-python mlops.py verify-weights
-python mlops.py validate
+uv run python -m pytest -q
+uv run pitchvision-mlops verify-weights
+uv run pitchvision-mlops validate
 ```
 
-[GitHub Actions](.github/workflows/ci.yml) запускает проверки при push, pull request и вручную через **Run workflow**. [Модуль проверки](mlops.py) сверяет SHA-256 трёх файлов весов с [манифестом](reports/weights.sha256), запускает [оценку](final_eval.py) на включённых в репозиторий кадрах и сравнивает обе версии с [эталоном](reports/final_test.json).
+[GitHub Actions](.github/workflows/ci.yml) запускает проверки при push, pull request и вручную через **Run workflow**. [Модуль проверки](pitchvision/mlops.py) сверяет SHA-256 трёх файлов весов с [манифестом](reports/weights.sha256), запускает [оценку](pitchvision/final_eval.py) на включённых в репозиторий кадрах и сравнивает обе версии с [эталоном](reports/final_test.json).
 
 Проверка завершается ошибкой при несовпадении весов, падении F1 или полноты более чем на 0,005 либо росте числа попаданий в судей более чем на два. Это допуски для автоматической проверки проекта. Эталон не перезаписывается.
 

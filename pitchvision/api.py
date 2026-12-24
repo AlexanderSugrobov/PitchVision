@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import math
 import os
 import re
@@ -15,8 +16,11 @@ from pydantic import BaseModel, Field
 from starlette.background import BackgroundTask
 from starlette.concurrency import run_in_threadpool
 
-import e7_filter
-import video
+from pitchvision import e7_filter, video
+from pitchvision.log_config import configure_logging
+
+configure_logging()
+logger = logging.getLogger("pitchvision.api")
 
 os.environ.setdefault("YOLO_OFFLINE", "1")
 os.environ.setdefault("YOLO_AUTOINSTALL", "false")
@@ -310,6 +314,7 @@ async def predict(
 
         await _save_upload_limited(file, input_path)
 
+        logger.info("Processing upload model=%s output=%s", model, output)
         spec = _model_info(model)
         weights_path = Path(video.MODELS[model]["weights"])
         use_referee_filter = model == "E7b"
@@ -324,16 +329,19 @@ async def predict(
                 referee_filter=use_referee_filter,
             )
         except ValueError as exc:
+            logger.warning("Inference failed model=%s reason=ValueError", model)
             raise HTTPException(
                 status_code=400,
                 detail="Invalid or unreadable MP4 video input.",
             ) from exc
         except FileNotFoundError as exc:
+            logger.error("Inference failed model=%s reason=FileNotFoundError", model)
             raise HTTPException(
                 status_code=503,
                 detail=f"Model '{model}' weights are not available.",
             ) from exc
         except RuntimeError as exc:
+            logger.exception("Inference failed model=%s reason=RuntimeError", model)
             raise HTTPException(
                 status_code=500,
                 detail="Video inference failed.",

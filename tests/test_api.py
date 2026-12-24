@@ -8,9 +8,7 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
-import api
-import e7_filter
-import video
+from pitchvision import api, e7_filter, video
 
 
 @pytest.fixture()
@@ -326,6 +324,7 @@ def test_predict_rejects_invalid_inputs_with_4xx(
 
 
 def test_predict_corrupt_video_and_missing_weights(
+    caplog: pytest.LogCaptureFixture,
     client: TestClient,
     monkeypatch: pytest.MonkeyPatch,
     tracked_tmpdirs: list[Path],
@@ -340,6 +339,8 @@ def test_predict_corrupt_video_and_missing_weights(
     )
     assert r.status_code == 400
     assert "/secret/temp" not in r.text
+    assert "/secret/temp" not in caplog.text
+    assert "reason=ValueError" in caplog.text
 
     def _raise_missing(*args: Any, **kwargs: Any) -> dict[str, Any]:
         raise FileNotFoundError("weights/e6.pt")

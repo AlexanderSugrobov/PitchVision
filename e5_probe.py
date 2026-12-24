@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 from ultralytics import YOLO
 
-from adaptive import Adaptive
+from pitchvision.adaptive import Adaptive
 
 PREDICT_KW = {
     "device": "cpu",

@@ -4,7 +4,7 @@ import cv2
 import numpy as np
 import pytest
 
-from adaptive import Adaptive
+from pitchvision.adaptive import Adaptive
 
 
 class FakeBoxes:

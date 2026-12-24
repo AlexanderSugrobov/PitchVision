@@ -1,11 +1,16 @@
 from __future__ import annotations
 
+import logging
 import tempfile
 from pathlib import Path
 
 import streamlit as st
 
-from video import MODELS, process_video
+from pitchvision.log_config import configure_logging
+from pitchvision.video import MODELS, process_video
+
+configure_logging()
+logger = logging.getLogger("pitchvision.app")
 
 st.set_page_config(page_title="PitchVision · 93:20", layout="wide", initial_sidebar_state="expanded")
 DEMO_PATH = Path("assets/demo.mp4")
@@ -105,7 +110,8 @@ if run_btn:
                         "mp4_name": f"{stem}_{key.lower()}.mp4",
                         "json_name": f"{stem}_{key.lower()}.json",
                     }
-                except Exception as exc:  # noqa: BLE001
+                except Exception as exc:
+                    logger.exception("Video processing failed model=%s", key)
                     runs[key] = {"ok": False, "error": str(exc)}
             bar.progress(1.0)
             ok_count = sum(1 for r in runs.values() if r["ok"])

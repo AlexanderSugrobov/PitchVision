@@ -7,8 +7,7 @@ from typing import Any
 
 import pytest
 
-import final_eval
-import mlops
+from pitchvision import final_eval, mlops
 
 
 def _sha256_bytes(data: bytes) -> str:

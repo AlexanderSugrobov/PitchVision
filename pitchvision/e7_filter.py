@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import logging
 import math
 from collections.abc import Sequence
 from pathlib import Path
@@ -10,6 +11,10 @@ import cv2
 import numpy as np
 import torch
 from torch import nn
+
+from pitchvision.log_config import configure_logging
+
+logger = logging.getLogger("pitchvision.e7_filter")
 
 DEFAULT_WEIGHTS = Path("weights/e7b_filter.pt")
 DEFAULT_DATA_DIR = Path("data/e7")
@@ -224,10 +229,12 @@ def train(
         {"state": model.state_dict(), "mu": torch.from_numpy(mu), "sd": torch.from_numpy(sd)},
         str(out_path),
     )
+    logger.info("Saved referee filter weights path=%s samples=%d", out_path, len(x_np))
     return out_path
 
 
 def _main(argv: list[str] | None = None) -> int:
+    configure_logging()
     parser = argparse.ArgumentParser(description="Обучение классификатора арбитра E7b")
     parser.add_argument("--data-dir", default=str(DEFAULT_DATA_DIR), help="Каталог датасета data/e7")
     parser.add_argument("--output", default=str(DEFAULT_WEIGHTS), help="Путь сохранения весов (.pt)")

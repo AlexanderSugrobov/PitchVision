@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from evaluate import box_iou, compute_metrics
+from pitchvision.evaluate import box_iou, compute_metrics
 from prepare import parse_label
 
 

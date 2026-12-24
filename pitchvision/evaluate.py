@@ -1,9 +1,13 @@
 import argparse
 import json
+import logging
 import os
 from pathlib import Path
 
-from adaptive import Adaptive
+from pitchvision.adaptive import Adaptive
+from pitchvision.log_config import configure_logging
+
+logger = logging.getLogger("pitchvision.evaluate")
 
 os.environ.setdefault("YOLO_OFFLINE", "1")
 os.environ.setdefault("YOLO_AUTOINSTALL", "false")
@@ -64,6 +68,7 @@ def compute_metrics(scores: np.ndarray, tp_mat: np.ndarray, total_gt: int):
 
 
 def main():
+    configure_logging()
     p = argparse.ArgumentParser(description="Unified class-0 evaluator for E0 person and E1 player")
     p.add_argument("--weights", required=True)
     p.add_argument("--split", default="valid")
@@ -171,6 +176,7 @@ def main():
         },
         "errors": {**tot, "images_with_errors": len(err_imgs), "by_gt_size": by_size, "worst_images": err_imgs[:10]},
     }
+    logger.info("Evaluated weights=%s split=%s images=%d f1=%.4f", args.weights, split, len(imgs), f1)
     text = json.dumps(report, indent=2)
     if args.output:
         out = Path(args.output)

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import math
 import os
 import re
@@ -10,7 +11,10 @@ from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-import final_eval
+from pitchvision import final_eval
+from pitchvision.log_config import configure_logging
+
+logger = logging.getLogger("pitchvision.mlops")
 
 os.environ.setdefault("YOLO_OFFLINE", "1")
 os.environ.setdefault("YOLO_AUTOINSTALL", "false")
@@ -405,11 +409,13 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    configure_logging()
     args_list = list(sys.argv[1:] if argv is None else argv)
     if not args_list:
         args_list = ["validate"]
     args = _build_parser().parse_args(args_list)
 
+    logger.info("Running %s", args.command)
     try:
         if args.command == "verify-weights":
             result = verify_weights(manifest_path=args.manifest, root_dir=args.root)
@@ -417,7 +423,7 @@ def main(argv: list[str] | None = None) -> int:
                 tag = "OK" if info["ok"] else "FAIL"
                 print(f"[{tag}] {rel_path} sha256={info['actual_sha256']}")
             for err in result["errors"]:
-                print(f"ERROR: {err}", file=sys.stderr)
+                logger.error("%s", err)
             return 0 if result["passed"] else 1
 
         summary = run_validation(
@@ -434,7 +440,7 @@ def main(argv: list[str] | None = None) -> int:
             metrics_output_path=args.metrics_output,
         )
     except Exception as exc:  # noqa: BLE001
-        print(f"ERROR: {exc}", file=sys.stderr)
+        logger.error("%s", exc)
         return 1
 
     for rel_path, info in summary["weights_verification"]["weights"].items():
@@ -448,7 +454,7 @@ def main(argv: list[str] | None = None) -> int:
         )
     print(f"Status: {summary['status'].upper()} | Metrics saved: {summary['metrics_path']}")
     for err in summary["failures"]:
-        print(f"FAILURE: {err}", file=sys.stderr)
+        logger.error("%s", err)
     return 0 if summary["passed"] else 1
 
 
